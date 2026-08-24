@@ -1,5 +1,5 @@
 # Binaries
-goaudit
+/goaudit
 *.exe
 *.exe;
 *.dll
