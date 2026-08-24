@@ -1,0 +1,20 @@
+# Binaries
+goaudit
+*.exe
+*.exe;
+*.dll
+*.so
+*.dylib
+
+# Test binaries and coverage output
+*.test
+*.out
+
+# Databases
+*.db
+*.sqlite
+
+# IDE / OS files
+.idea/
+.vscode/
+.DS_Store
