@@ -1,0 +1,28 @@
+using --modules override: [recon dirscan apiscanner]
+scan run 14a667ed-0d50-4ee7-ba37-7e9108b5eedc
+target: https://www.hackthissite.org/   status: finished   duration: 25.000903772s
+modules: recon, dirscan, apiscanner
+
+risk (goaudit internal heuristic): Low (4/100)
+
+This scan of https://www.hackthissite.org/ identified 16 total findings. goaudit Internal Risk Rating: Low (heuristic score: 4/100). No critical or high-severity issues were identified in this scan. 
+
+summary: CRITICAL=0 HIGH=0 MEDIUM=0 LOW=2 INFO=14 UNKNOWN=0
+
+findings (16):
+  [recon] INFO     A records found — [137.74.187.103 137.74.187.101 137.74.187.102 137.74.187.100 137.74.187.104]
+  [recon] INFO     MX records found — [aspmx.l.google.com. (priority 10) (apex: hackthissite.org) alt2.aspmx.l.google.com. (priority 20) (apex: hackthissite.org) alt1.aspmx.l.google.com. (priority 20) (apex: hackthissite.org) aspmx2.googlemail.com. (priority 30) (apex: hackthissite.org) aspmx4.googlemail.com. (priority 30) (apex: hackthissite.org) aspmx5.googlemail.com. (priority 30) (apex: hackthissite.org) aspmx3.googlemail.com. (priority 30) (apex: hackthissite.org)]
+  [recon] INFO     TXT records found — [Harica-9mEHYfxOM4FZwd9l0gG (apex: hackthissite.org) t-verify=e3f12c9c23e2e475563590326df31a12 (apex: hackthissite.org) v=spf1 a mx ip4:137.74.187.96 ip4:137.74.187.97 ip4:137.74.187.98 a:mail.hackthissite.org include:aspmx.googlemail.com include:spf.hackmail.org -all (apex: hackthissite.org) Harica-PM9RrLqWMFZXTJCoEoK (apex: hackthissite.org)]
+  [recon] INFO     NS records found — [j.ns.buddyns.com. (apex: hackthissite.org) c.ns.buddyns.com. (apex: hackthissite.org) h.ns.buddyns.com. (apex: hackthissite.org) f.ns.buddyns.com. (apex: hackthissite.org) g.ns.buddyns.com. (apex: hackthissite.org)]
+  [recon] INFO     CT log lookup failed — Get "https://crt.sh/?q=%25.hackthissite.org&output=json": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+  [recon] INFO     WHOIS registration info — registrar="Porkbun LLC" created="2003-08-10T15:01:25Z" expires="2026-08-10T15:01:25Z"
+  [recon] INFO     HTTP headers grabbed — status=200 server="HackThisSite" content-type="text/html"
+  [apiscanner] INFO     API endpoint found — GET /api/status -> 200
+  [dirscan] LOW      forbidden path found (403) — GET /.git/config -> 403 (path exists, access denied)
+  [dirscan] LOW      forbidden path found (403) — GET /.htaccess -> 403 (path exists, access denied)
+  [dirscan] INFO     directory/file found — GET /robots.txt -> 200 (size: 66 bytes)
+  [dirscan] INFO     directory/file found — GET /.well-known/security.txt -> 200 (size: 361 bytes)
+  [dirscan] INFO     directory/file found — GET /security.txt -> 200 (size: 361 bytes)
+  [dirscan] INFO     directory/file found — GET /api -> 200 (size: 10 bytes)
+  [dirscan] INFO     directory/file found — GET /api/v1 -> 200 (size: 14 bytes)
+  [dirscan] INFO     directory/file found — GET /api/v2 -> 200 (size: 14 bytes)
