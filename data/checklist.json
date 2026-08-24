@@ -1,0 +1,91 @@
+{
+  "categories": [
+    {
+      "id": "injection",
+      "name": "Injection",
+      "description": "Input-based attacks where user data is interpreted as commands or queries",
+      "items": [
+        {"id": "sqli-01", "title": "SQL Injection — error-based", "hint": "Try quote chars in all input fields, observe error messages"},
+        {"id": "sqli-02", "title": "SQL Injection — blind boolean", "hint": "True/false condition changes in response (length, content)"},
+        {"id": "sqli-03", "title": "SQL Injection — time-based", "hint": "SLEEP()/WAITFOR DELAY payloads, measure response time delta"},
+        {"id": "sqli-04", "title": "SQL Injection — out-of-band", "hint": "DNS/HTTP callbacks via xp_cmdshell, LOAD_FILE, UTL_HTTP"},
+        {"id": "nosqli-01", "title": "NoSQL Injection", "hint": "MongoDB operators ($gt, $ne, $where) in JSON/query params"},
+        {"id": "cmdi-01", "title": "OS Command Injection", "hint": "Shell metacharacters (;|&&) in user-controlled params"},
+        {"id": "ssti-01", "title": "Server-Side Template Injection", "hint": "Template expressions: {{7*7}}, ${7*7}, <%= 7*7 %>"},
+        {"id": "xxe-01", "title": "XXE — file read", "hint": "DOCTYPE + ENTITY referencing file:///etc/passwd in XML input"},
+        {"id": "xxe-02", "title": "XXE — SSRF via external entity", "hint": "External entity pointing to internal/cloud metadata endpoint"}
+      ]
+    },
+    {
+      "id": "access-control",
+      "name": "Access Control & Auth",
+      "description": "Authentication weaknesses and broken authorization checks",
+      "items": [
+        {"id": "idor-01", "title": "IDOR — direct object reference", "hint": "Swap IDs in URLs/body (user_id, order_id, file_id) for other users"},
+        {"id": "idor-02", "title": "IDOR — indirect reference", "hint": "Hashed or encoded IDs — predict or brute-force the mapping"},
+        {"id": "auth-01", "title": "Broken Authentication — weak passwords", "hint": "Default creds, credential stuffing on login endpoints"},
+        {"id": "auth-02", "title": "Session fixation", "hint": "Check if session ID changes after login"},
+        {"id": "auth-03", "title": "Missing rate limiting on auth", "hint": "Brute-force login without lockout or CAPTCHA"},
+        {"id": "jwt-01", "title": "JWT alg:none bypass", "hint": "Strip signature, set alg to none — check if token accepted"},
+        {"id": "jwt-02", "title": "JWT weak secret", "hint": "Crack HS256 secret with hashcat/jwt-cracker against common wordlists"},
+        {"id": "jwt-03", "title": "JWT key confusion (RS256->HS256)", "hint": "Sign with public key as HMAC secret, change alg to HS256"},
+        {"id": "oauth-01", "title": "OAuth state parameter missing/weak", "hint": "CSRF on OAuth callback if state absent or guessable"},
+        {"id": "oauth-02", "title": "OAuth redirect_uri manipulation", "hint": "Bypass whitelist via path traversal, subdomain, fragment tricks"}
+      ]
+    },
+    {
+      "id": "injection-client",
+      "name": "Client-Side Injection",
+      "description": "XSS and related client-side attacks",
+      "items": [
+        {"id": "xss-01", "title": "Reflected XSS", "hint": "User input echoed in response without encoding — test in URL params, headers"},
+        {"id": "xss-02", "title": "Stored XSS", "hint": "Input persisted and rendered for other users — comments, profiles, messages"},
+        {"id": "xss-03", "title": "DOM-based XSS", "hint": "Source/sink analysis in JS — document.location, innerHTML, eval()"},
+        {"id": "xss-04", "title": "XSS filter bypass", "hint": "Encoding tricks, SVG, event handlers, polyglots — test WAF evasion"},
+        {"id": "csrf-01", "title": "CSRF — state-changing requests", "hint": "Missing/predictable CSRF token on POST/PUT/DELETE endpoints"},
+        {"id": "clickjacking-01", "title": "Clickjacking", "hint": "Embed in iframe, check if X-Frame-Options/CSP frame-ancestors blocks it"},
+        {"id": "proto-01", "title": "Prototype Pollution", "hint": "__proto__, constructor.prototype in JSON merge/object assign paths"}
+      ]
+    },
+    {
+      "id": "ssrf-and-traversal",
+      "name": "SSRF & Path Traversal",
+      "description": "Server-side request forgery and file path attacks",
+      "items": [
+        {"id": "ssrf-01", "title": "SSRF — basic internal reach", "hint": "URL params pointing to 127.0.0.1, 169.254.169.254 (cloud metadata)"},
+        {"id": "ssrf-02", "title": "SSRF — blind via DNS callback", "hint": "Burp Collaborator/interactsh — observe DNS lookup without HTTP response"},
+        {"id": "ssrf-03", "title": "SSRF — filter bypass", "hint": "IPv6, decimal IP, URL encoding, redirects through allowed domains"},
+        {"id": "lfi-01", "title": "Local File Inclusion", "hint": "../../../etc/passwd, PHP wrappers (php://filter), log poisoning"},
+        {"id": "lfi-02", "title": "RFI — Remote File Inclusion", "hint": "http:// in file param if allow_url_include enabled"},
+        {"id": "path-01", "title": "Path traversal — download endpoints", "hint": "../ sequences in filename/path params — test encoded variants"}
+      ]
+    },
+    {
+      "id": "api-and-logic",
+      "name": "API & Business Logic",
+      "description": "API-specific issues and application logic flaws",
+      "items": [
+        {"id": "api-01", "title": "GraphQL introspection enabled", "hint": "Send introspection query — schema disclosure if enabled in prod"},
+        {"id": "api-02", "title": "GraphQL batching / alias abuse", "hint": "Batch queries to bypass rate limits, alias to exfiltrate multiple objects"},
+        {"id": "api-03", "title": "Mass assignment", "hint": "Extra fields in POST/PATCH body — role, is_admin, price accepted silently"},
+        {"id": "logic-01", "title": "Price/quantity tampering", "hint": "Negative values, zero, decimal — observe order total changes"},
+        {"id": "logic-02", "title": "Race condition — limit bypass", "hint": "Concurrent requests to coupon, transfer, or one-time-use endpoint"},
+        {"id": "logic-03", "title": "Insecure deserialization", "hint": "Java/PHP/Python serialized objects in cookies or body — gadget chains"}
+      ]
+    },
+    {
+      "id": "advanced",
+      "name": "Advanced",
+      "description": "HTTP-level and infrastructure attacks",
+      "items": [
+        {"id": "smuggling-01", "title": "HTTP Request Smuggling — CL.TE", "hint": "Content-Length + chunked Transfer-Encoding desync"},
+        {"id": "smuggling-02", "title": "HTTP Request Smuggling — TE.CL", "hint": "Chunked body with mismatched Content-Length"},
+        {"id": "cache-01", "title": "Web Cache Poisoning", "hint": "Unkeyed headers (X-Forwarded-Host) reflected in cached response"},
+        {"id": "websocket-01", "title": "WebSocket — missing origin check", "hint": "Cross-origin WS connection accepted without Origin validation"},
+        {"id": "websocket-02", "title": "WebSocket — auth bypass", "hint": "Auth only checked on HTTP upgrade, not on subsequent WS messages"},
+        {"id": "cloud-01", "title": "Cloud metadata SSRF", "hint": "169.254.169.254 (AWS/GCP/Azure) via SSRF — IAM keys, user-data"},
+        {"id": "cloud-02", "title": "Container escape indicators", "hint": "/.dockerenv present, cgroup namespace, mounted docker socket"}
+      ]
+    }
+  ]
+}

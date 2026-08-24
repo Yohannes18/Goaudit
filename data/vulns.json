@@ -1,0 +1,121 @@
+{
+  "checks": [
+    {
+      "id": "vuln-missing-hsts",
+      "title": "Missing HSTS header",
+      "description": "Strict-Transport-Security header not present. Browser connections may be downgraded to HTTP.",
+      "severity": "LOW",
+      "header_absent": "Strict-Transport-Security"
+    },
+    {
+      "id": "vuln-missing-csp",
+      "title": "Missing Content-Security-Policy header",
+      "description": "No CSP header found. XSS attacks have a wider impact surface.",
+      "severity": "MEDIUM",
+      "header_absent": "Content-Security-Policy"
+    },
+    {
+      "id": "vuln-missing-xcto",
+      "title": "Missing X-Content-Type-Options header",
+      "description": "X-Content-Type-Options: nosniff not set. MIME-type sniffing attacks possible.",
+      "severity": "LOW",
+      "header_absent": "X-Content-Type-Options"
+    },
+    {
+      "id": "vuln-missing-xfo",
+      "title": "Missing X-Frame-Options header",
+      "description": "X-Frame-Options not set. Target may be embeddable in iframes — clickjacking risk.",
+      "severity": "LOW",
+      "header_absent": "X-Frame-Options"
+    },
+    {
+      "id": "vuln-missing-xss-protection",
+      "title": "Missing X-XSS-Protection header",
+      "description": "X-XSS-Protection header absent. Legacy browsers lack built-in XSS filtering.",
+      "severity": "INFO",
+      "header_absent": "X-XSS-Protection"
+    },
+    {
+      "id": "vuln-missing-referrer-policy",
+      "title": "Missing Referrer-Policy header",
+      "description": "Referrer-Policy not set. Full URLs may leak in Referer headers to third parties.",
+      "severity": "INFO",
+      "header_absent": "Referrer-Policy"
+    },
+    {
+      "id": "vuln-missing-permissions-policy",
+      "title": "Missing Permissions-Policy header",
+      "description": "Permissions-Policy not set. Browser features (camera, mic, geolocation) unrestricted.",
+      "severity": "INFO",
+      "header_absent": "Permissions-Policy"
+    },
+    {
+      "id": "vuln-server-banner",
+      "title": "Server version disclosed in banner",
+      "description": "Server header reveals software version. Aids fingerprinting and targeted exploitation.",
+      "severity": "LOW",
+      "header_contains": {"header": "Server", "value": "/"}
+    },
+    {
+      "id": "vuln-cors-wildcard",
+      "title": "CORS wildcard origin",
+      "description": "Access-Control-Allow-Origin set to *. Any origin can read responses.",
+      "severity": "MEDIUM",
+      "header_equals": {"header": "Access-Control-Allow-Origin", "value": "*"}
+    },
+    {
+      "id": "vuln-cors-credentials-wildcard",
+      "title": "CORS wildcard with credentials allowed",
+      "description": "ACAO: * combined with ACAC: true. Cross-origin requests can include cookies.",
+      "severity": "CRITICAL",
+      "header_pair": {
+        "header1": "Access-Control-Allow-Origin",
+        "value1": "*",
+        "header2": "Access-Control-Allow-Credentials",
+        "value2": "true"
+      }
+    },
+    {
+      "id": "vuln-laravel-ignition",
+      "title": "Laravel Ignition debug mode exposed",
+      "description": "Ignition error handler or Laravel debug page detected in response body.",
+      "severity": "HIGH",
+      "body_contains": "ignition\\vendor\\laravel"
+    },
+    {
+      "id": "vuln-django-debug",
+      "title": "Django debug page exposed",
+      "description": "Django detailed debug error page detected in response body.",
+      "severity": "HIGH",
+      "body_contains": "you're seeing this error because you have debug = true"
+    },
+    {
+      "id": "vuln-springboot-trace",
+      "title": "Spring Boot Whitelabel Error Page exposed",
+      "description": "Default Spring Boot Whitelabel error page detected in response body.",
+      "severity": "MEDIUM",
+      "body_contains": "whitelabel error page"
+    },
+    {
+      "id": "vuln-aspnet-stacktrace",
+      "title": "ASP.NET stack trace disclosed",
+      "description": "ASP.NET unhandled exception trace page detected in response body.",
+      "severity": "HIGH",
+      "body_contains": "an unhandled exception was generated during the execution of the current web request"
+    },
+    {
+      "id": "vuln-sqli-error-mysql",
+      "title": "MySQL syntax error disclosed",
+      "description": "Database server returned a MySQL syntax error message in response body.",
+      "severity": "HIGH",
+      "body_contains": "you have an error in your sql syntax"
+    },
+    {
+      "id": "vuln-sqli-error-pg",
+      "title": "PostgreSQL query error disclosed",
+      "description": "Database server returned a PostgreSQL error message in response body.",
+      "severity": "HIGH",
+      "body_contains": "syntax error at or near"
+    }
+  ]
+}
