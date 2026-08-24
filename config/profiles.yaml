@@ -1,0 +1,20 @@
+profiles:
+  quick:
+    modules:
+      - recon
+      - portscan
+  webapp:
+    modules:
+      - recon
+      - webprobe
+      - vulncheck
+      - dirscan
+      - apiscanner
+  full:
+    modules:
+      - recon
+      - portscan
+      - vulncheck
+      - webprobe
+      - dirscan
+      - apiscanner
